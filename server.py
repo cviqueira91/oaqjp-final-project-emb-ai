@@ -1,3 +1,7 @@
+"""Flask web server for the Emotion Detection application.
+
+Exposes the emotion detector as a web service and renders the main page.
+"""
 from flask import Flask, render_template, request
 
 from EmotionDetection.emotion_detection import emotion_detector
@@ -7,6 +11,11 @@ app = Flask("Emotion Detector")
 
 @app.route("/emotionDetector")
 def emot_detector():
+    """Analyze the text received as a query parameter and return the emotions.
+
+    Returns a formatted sentence with the score of each emotion and the
+    dominant one, or an error message when the input is blank.
+    """
     text_to_analyze = request.args.get('textToAnalyze')
     response = emotion_detector(text_to_analyze)
 
@@ -26,8 +35,10 @@ def emot_detector():
 
 @app.route("/")
 def render_index_page():
+    """Render the main page of the application."""
     return render_template('index.html')
 
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
+    
